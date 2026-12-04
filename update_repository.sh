@@ -174,7 +174,9 @@ if [ -n "$packages_to_build" ]; then
         echo "Building $pkg..."
 
 	if [ -d "/tmp/aurci2/pkgrepos/$pkg" ]; then
-	    cp -a /tmp/aurci2/pkgrepos/$pkg $pkg
+	    rm -rf "$pkg"
+	    cp -a /tmp/aurci2/pkgrepos/$pkg "$pkg"
+	    chown -R builder:alpm "$pkg"
         elif ! sudo --user builder aur fetch "$pkg"; then
             echo "Warning: Failed to fetch $pkg, skipping"
             continue
